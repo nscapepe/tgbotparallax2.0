@@ -38,42 +38,6 @@ const bot = new Telegraf(
 
 bot.start(startHandler);
 
-bot.command('testapi', async (ctx) => {
-    try {
-        const result = await ctx.telegram.getMe();
-
-        console.log('TELEGRAM API OK:', result.username);
-
-        await ctx.reply('Telegram API работает');
-    } catch (error) {
-        console.error('TELEGRAM API ERROR:', error);
-        await ctx.reply('Ошибка подключения к Telegram API');
-    }
-});
-
-bot.on('photo', async (ctx) => {
-    const photos = ctx.message.photo;
-    const fileId = photos[photos.length - 1].file_id;
-
-    console.log('BANNER FILE ID:', fileId);
-
-    await ctx.reply('file_id получен. проверь логи Railway.');
-});
-
-bot.command('testphoto', async (ctx) => {
-    try {
-        await ctx.replyWithPhoto(
-            'AgACAgIAAxkBAAIZa2sMJCyZGGct5-yFpPorGZaKWgmmAAJnOWsbLQABYUgbbdlSE5hicgEAAwIAA3kAAz0E'
-        );
-
-        console.log('TEST PHOTO: SUCCESS');
-    } catch (error) {
-        console.error('TEST PHOTO ERROR:', error);
-        await ctx.reply('не удалось отправить фото');
-    }
-});
-
-
 bot.command('admin', adminCommandHandler);
 
 bot.action(

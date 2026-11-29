@@ -41,9 +41,8 @@ async function startHandler(ctx) {
 
     try {
         await ctx.replyWithPhoto(
-            {
-                source: path.join(__dirname, '..', CONTENT.cover)
-            },
+            `AgACAgIAAxkBAAIZa2sMJCyZGGct5-yFpPorGZaKWgmmAAJnOWsbLQABYUgbbdlSE5hicgEAAwIAA3kAAz0E`,
+            
             {
                 caption: CONTENT.description,
                 ...getMainMenu(),
