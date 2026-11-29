@@ -1,9 +1,9 @@
-const{ Markup } = require('telegraf')
-const path = require('path')
+const { Markup } = require('telegraf');
+const path = require('path');
 
-const CONTENT = require('../content')
-const { registerUser } = require('../db/users')
-const { CHANNEL_URL, COOPERATION_URL } = require('../config')
+const CONTENT = require('../content');
+const { registerUser } = require('../db/users');
+const { CHANNEL_URL, COOPERATION_URL } = require('../config');
 
 function getMainMenu() {
     return Markup.inlineKeyboard([
@@ -39,18 +39,31 @@ async function startHandler(ctx) {
         console.error('REGISTER USER ERROR:', error);
     }
 
-    await ctx.replyWithPhoto(
-        {
-        source: path.join(__dirname,'..', CONTENT.cover)
-        },
-        {
-            caption: CONTENT.description,
-            ...getMainMenu(),
+    try {
+        await ctx.replyWithPhoto(
+            {
+                source: path.join(__dirname, '..', CONTENT.cover)
+            },
+            {
+                caption: CONTENT.description,
+                ...getMainMenu(),
+            }
+        );
+    } catch (error) {
+        console.error('START PHOTO ERROR:', error);
+
+        try {
+            await ctx.reply(
+                CONTENT.description,
+                getMainMenu()
+            );
+        } catch (fallbackError) {
+            console.error('START TEXT ERROR:', fallbackError);
         }
-    )
+    }
 }
 
 module.exports = {
     startHandler,
     getMainMenu
-}
+};
