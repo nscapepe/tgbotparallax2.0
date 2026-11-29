@@ -51,6 +51,15 @@ bot.command('testapi', async (ctx) => {
     }
 });
 
+bot.on('photo', async (ctx) => {
+    const photos = ctx.message.photo;
+    const fileId = photos[photos.length - 1].file_id;
+
+    console.log('BANNER FILE ID:', fileId);
+
+    await ctx.reply('file_id получен. проверь логи Railway.');
+});
+
 bot.command('admin', adminCommandHandler);
 
 bot.action(
