@@ -60,6 +60,20 @@ bot.on('photo', async (ctx) => {
     await ctx.reply('file_id получен. проверь логи Railway.');
 });
 
+bot.command('testphoto', async (ctx) => {
+    try {
+        await ctx.replyWithPhoto(
+            'AgACAgIAAxkBAAIZa2sMJCyZGGct5-yFpPorGZaKWgmmAAJnOWsbLQABYUgbbdlSE5hicgEAAwIAA3kAAz0E'
+        );
+
+        console.log('TEST PHOTO: SUCCESS');
+    } catch (error) {
+        console.error('TEST PHOTO ERROR:', error);
+        await ctx.reply('не удалось отправить фото');
+    }
+});
+
+
 bot.command('admin', adminCommandHandler);
 
 bot.action(
