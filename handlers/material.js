@@ -297,25 +297,20 @@ function mainMenuHandler() {
     return async (ctx) => {
         try {
             await ctx.answerCbQuery();
+        } catch (error) {
+            console.log('CALLBACK ANSWER ERROR:', error.message);
+        }
 
+        try {
             await ctx.replyWithPhoto(
-                {
-                    source: path.join(
-                        __dirname,
-                        '..',
-                        CONTENT.cover
-                    ),
-                },
+                'AgACAgIAAxkBAAIZa2sMJCyZGGct5-yFpPorGZaKWgmmAAJnOWsbLQABYUgbbdlSE5hicgEAAwIAA3kAAz0E',
                 {
                     caption: CONTENT.description,
                     ...getMainMenu(),
                 }
             );
         } catch (error) {
-            console.error(
-                'MAIN MENU ERROR:',
-                error
-            );
+            console.error('MAIN MENU ERROR:', error);
         }
     };
 }
