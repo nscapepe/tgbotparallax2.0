@@ -38,22 +38,16 @@ const bot = new Telegraf(
 
 bot.start(startHandler);
 
-bot.command('getbanner', async (ctx) => {
+bot.command('testapi', async (ctx) => {
     try {
-        const path = require('path');
+        const result = await ctx.telegram.getMe();
 
-        const message = await ctx.replyWithPhoto({
-            source: path.join(__dirname, 'banner.png')
-        });
+        console.log('TELEGRAM API OK:', result.username);
 
-        const fileId = message.photo[message.photo.length - 1].file_id;
-
-        console.log('BANNER FILE ID:', fileId);
-
-        await ctx.reply('обложка загружена. file_id получен.');
+        await ctx.reply('Telegram API работает');
     } catch (error) {
-        console.error('GET BANNER ERROR:', error);
-        await ctx.reply('не удалось загрузить обложку.');
+        console.error('TELEGRAM API ERROR:', error);
+        await ctx.reply('Ошибка подключения к Telegram API');
     }
 });
 
