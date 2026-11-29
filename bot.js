@@ -38,6 +38,25 @@ const bot = new Telegraf(
 
 bot.start(startHandler);
 
+bot.command('getbanner', async (ctx) => {
+    try {
+        const path = require('path');
+
+        const message = await ctx.replyWithPhoto({
+            source: path.join(__dirname, 'banner.png')
+        });
+
+        const fileId = message.photo[message.photo.length - 1].file_id;
+
+        console.log('BANNER FILE ID:', fileId);
+
+        await ctx.reply('обложка загружена. file_id получен.');
+    } catch (error) {
+        console.error('GET BANNER ERROR:', error);
+        await ctx.reply('не удалось загрузить обложку.');
+    }
+});
+
 bot.command('admin', adminCommandHandler);
 
 bot.action(
